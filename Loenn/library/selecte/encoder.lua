@@ -247,6 +247,15 @@ function M.chapterMetadata(overrides)
 			mode[k] = v
 		end
 	end
+	-- Everest parses every attribute that is present: an empty CoreMode throws and
+	-- the map then loads with no rooms. Leaving it out is how a map says "not set".
+	for _, settings in ipairs({ meta, mode }) do
+		for k, v in pairs(settings) do
+			if v == "" then
+				settings[k] = nil
+			end
+		end
+	end
 	return meta, mode, audiostate
 end
 
