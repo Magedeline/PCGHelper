@@ -4,10 +4,10 @@
 /*
 	Build the mod zip for a GitHub/GameBanana release, matching the layout of
 	every PCGHelper release so far (checked against the v1.3.5 release asset):
-	a flat zip root containing exactly everest.yaml and Loenn/ -- no README,
+	a flat zip root containing everest.yaml and Loenn/, plus LICENSE -- no README,
 	docs/, dotfiles, or dev-only scratch directories.
 
-	Uses `git archive` scoped to those two paths at HEAD, so it only ever
+	Uses `git archive` scoped to those paths at HEAD, so it only ever
 	contains committed, tracked files -- untracked scratch (out/, a stray
 	root-level celeste-pcg/ dev copy, node_modules) can never leak into a
 	release by accident.
@@ -34,12 +34,12 @@ function main() {
 	const name = readEverestField('Name');
 	const version = readEverestField('Version');
 
-	const status = execFileSync('git', ['status', '--porcelain', '--', 'everest.yaml', 'Loenn'], {
+	const status = execFileSync('git', ['status', '--porcelain', '--', 'everest.yaml', 'LICENSE', 'Loenn'], {
 		cwd: ROOT,
 		encoding: 'utf8',
 	});
 	if (status.trim()) {
-		console.error('working tree has uncommitted changes under everest.yaml / Loenn:');
+		console.error('working tree has uncommitted changes under everest.yaml / LICENSE / Loenn:');
 		console.error(status);
 		console.error('commit or stash them first -- this script packages HEAD, not the working tree.');
 		process.exit(1);
@@ -51,7 +51,7 @@ function main() {
 
 	execFileSync(
 		'git',
-		['archive', '--format=zip', `--output=${outPath}`, 'HEAD', '--', 'everest.yaml', 'Loenn'],
+		['archive', '--format=zip', `--output=${outPath}`, 'HEAD', '--', 'everest.yaml', 'LICENSE', 'Loenn'],
 		{ cwd: ROOT },
 	);
 

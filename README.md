@@ -28,6 +28,7 @@ generation → playability repair → scoring → entity placement.
 - [Dependencies](#dependencies)
 - [Disclaimer](#disclaimer)
 - [Credits](#credits)
+- [License](#license)
 
 ## Features
 
@@ -161,7 +162,7 @@ Repo-root Node scripts for maintaining the mod (not needed to just play it):
 |---|---|
 | `node scripts/validate.js` | Pre-release content check: everest.yaml sanity, every Lönn script looks well-formed, the vendored [celeste-pcg](Loenn/pcg_engine/celeste-pcg) test suite passes, a generate→analyze smoke test comes back clean, and — when `love` is on PATH — the two Lua test suites (celeste-pcg's Lua port and the seleCte port) pass. Runs in CI on every push/PR (`.github/workflows/test.yml`). |
 | `node scripts/convert-selecte-dpe.js <seleCte checkout>` | Regenerates `Loenn/library/selecte/dpe_data.lua` from seleCte's trained `probability_estimation_dicts/`. Only needed to pick up a retrained upstream model; the committed file holds seleCte 0.10.0's. |
-| `node scripts/package-release.js` | Builds `dist/PCGHelper.zip` via `git archive` (tracked files only, matching the layout of every past release: `everest.yaml` + `Loenn/` at the zip root). Refuses to run with uncommitted changes. Packaging only — attaching it to a GitHub release is a separate, manual step. |
+| `node scripts/package-release.js` | Builds `dist/PCGHelper.zip` via `git archive` (tracked files only, `everest.yaml`, `LICENSE` and `Loenn/` at the zip root). Refuses to run with uncommitted changes. Packaging only — attaching it to a GitHub release is a separate, manual step. |
 
 ## Disclaimer
 
@@ -177,3 +178,9 @@ in-game.
 Procedural generator algorithms adapted from Robinet, Gómez-Maureira & Preuss (FDG '25): [https://dl.acm.org/doi/10.1145/3723498.3723796](https://dl.acm.org/doi/10.1145/3723498.3723796)
 
 `Loenn/library/selecte/` is a Lua port of [seleCte](https://github.com/robilouis/seleCte) by Louis Robinet (MIT), including its trained MdMC model, and of the `entityMap`/`FgTiles` routines and chapter metadata defaults of [Maple](https://github.com/CelestialCartographers/Maple) (Celestial Cartographers, MIT) as pinned by seleCte's fork.
+
+The 2D simplex noise is ported from [simplex](https://github.com/weswigham/simplex) by Wesley Wigham (MIT).
+
+## License
+
+PCGHelper is released under the [MIT License](LICENSE). License notices for ported code (seleCte, Maple, simplex) are in [Loenn/THIRD_PARTY_LICENSES.txt](Loenn/THIRD_PARTY_LICENSES.txt).

@@ -1,5 +1,5 @@
 - Name: PCGHelper
-  Version: 1.5.1
+  Version: 1.5.2
   Dependencies:
     - Name: Everest
       Version: 1.808.0
